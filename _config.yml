@@ -1,0 +1,11 @@
+title: DHCW Prototype Kit
+description: "Guides for creating and testing prototypes of NHS Wales services with the DHCW Prototype Kit."
+source: src
+destination: _site
+
+# Left empty for local development. The Pages workflow passes --baseurl, so
+# links work both at github.io/dhcw-prototype-kit-site and on a custom domain.
+baseurl: ""
+
+# Where links to the design system go, with no slash at the end.
+design_system_url: "https://dhcw-digital-health-and-care-wales.github.io/dhcw-design-system"

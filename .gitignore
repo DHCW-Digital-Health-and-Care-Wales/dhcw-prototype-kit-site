@@ -1,0 +1,12 @@
+node_modules/
+/src/dist/
+_site/
+.bundle/
+.jekyll-cache/
+.jekyll-metadata
+vendor/
+test-results/
+playwright-report/
+.vs/
+.DS_Store
+Thumbs.db
