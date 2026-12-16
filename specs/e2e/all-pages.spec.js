@@ -10,7 +10,7 @@ const pages = fs
   .filter((file) => file.endsWith('.html') && !file.startsWith('/_'));
 
 test('every page is tested', () => {
-  expect(pages).toHaveLength(25);
+  expect(pages).toHaveLength(29);
 });
 
 for (const url of pages) {

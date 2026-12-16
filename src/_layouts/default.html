@@ -12,12 +12,14 @@
   <a class="nhsw-skip-link" href="#maincontent">Skip to main content</a>
   {% include header.html %}
   {% include nav.html %}
-  {% include phase-banner.html %}
+  {% unless page.hide_phase_banner %}{% include phase-banner.html %}{% endunless %}
 
   {{ content }}
 
   {% include site-footer.html %}
 
   <script src="{{ '/dist/nhsw-behaviours.min.js' | relative_url }}"></script>
+  {% for script in page.extra_scripts %}<script src="{{ script | relative_url }}"></script>
+  {% endfor %}
 </body>
 </html>

@@ -15,7 +15,7 @@ When the kit changes, check whether these guides need to change too.
 ## Run the site
 
 You need Node.js 22.12 or later, and Ruby 3.3 with Bundler. Without Ruby, you can
-still look at the site: run `npm run copy:design-system`, then
+still look at the site: run `npm run prepare:site`, then
 `node scripts/serve-test-site.js`, and go to <http://localhost:4174/index.html>.
 
 ```sh
@@ -39,6 +39,12 @@ Go to <http://localhost:4000>. Pages reload when you save a change.
 
 Link to pages with `{{ '/guides.html' | relative_url }}`, and to the design
 system with `{{ site.design_system_url }}/index.html`.
+
+## Search
+
+`scripts/build-search-index.js` lists every page for the search box each time the
+site is built, so new pages are found without any extra work. If you change a page
+while `npm start` is running, run `npm run build:search` to refresh the list.
 
 ## Styles
 

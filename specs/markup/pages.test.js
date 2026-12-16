@@ -35,8 +35,8 @@ function targets(page) {
 }
 
 describe('pages', () => {
-  it('has all 25 screens', () => {
-    expect(pages).toHaveLength(25);
+  it('has all 25 guide screens, 3 policies and the search page', () => {
+    expect(pages).toHaveLength(29);
   });
 
   it.each(pages.map((p) => [p.url, p]))('%s links only to pages and files that exist', (_url, page) => {

@@ -13,10 +13,12 @@
   },
   "scripts": {
     "copy:design-system": "node scripts/copy-design-system.js",
-    "start": "npm run copy:design-system && bundle exec jekyll serve --livereload",
-    "build": "npm run copy:design-system && bundle exec jekyll build",
+    "build:search": "node scripts/build-search-index.js",
+    "prepare:site": "npm run copy:design-system && npm run build:search",
+    "start": "npm run prepare:site && bundle exec jekyll serve --livereload",
+    "build": "npm run prepare:site && bundle exec jekyll build",
     "test": "vitest run",
-    "test:e2e": "npm run copy:design-system && playwright test"
+    "test:e2e": "npm run prepare:site && playwright test"
   },
   "dependencies": {
     "dhcw-design-system": "^1.9.0"
