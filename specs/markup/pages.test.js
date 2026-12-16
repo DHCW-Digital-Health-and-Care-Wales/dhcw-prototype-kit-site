@@ -15,7 +15,8 @@ function collect(dir) {
   });
 }
 
-const isPage = (file) => !/^(_|assets|dist)/.test(path.relative(src, file));
+// Google's site verification file is not a page: Google needs it exactly as supplied.
+const isPage = (file) => !/^(_|assets|dist|google)/.test(path.relative(src, file));
 
 const pages = collect(src).filter(isPage).map((file) => {
   const raw = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
@@ -35,6 +36,10 @@ function targets(page) {
 }
 
 describe('pages', () => {
+  it('keeps the Google site verification file exactly as Google supplied it', () => {
+    expect(fs.readFileSync(path.join(src, 'googlee3151dd8d255ac20.html'), 'utf8')).toBe('google-site-verification: googlee3151dd8d255ac20.html');
+  });
+
   it('has all 25 guide screens, 3 policies and the search page', () => {
     expect(pages).toHaveLength(29);
   });

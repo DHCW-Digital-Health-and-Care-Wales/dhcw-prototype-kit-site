@@ -7,7 +7,7 @@ const SRC = path.join(__dirname, '../../src');
 const pages = fs
   .readdirSync(SRC, { recursive: true })
   .map((file) => '/' + file.split(path.sep).join('/'))
-  .filter((file) => file.endsWith('.html') && !file.startsWith('/_'));
+  .filter((file) => file.endsWith('.html') && !/^\/(_|google)/.test(file));
 
 test('every page is tested', () => {
   expect(pages).toHaveLength(29);
