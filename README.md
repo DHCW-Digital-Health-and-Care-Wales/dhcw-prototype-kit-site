@@ -73,6 +73,21 @@ Jekyll, so they run without Ruby. The Pages workflow builds the real Jekyll site
 Follow [Conventional Commits](https://www.conventionalcommits.org/), as set out in
 [`.github/copilot-commit-message-instructions.md`](.github/copilot-commit-message-instructions.md).
 
+## Analytics
+
+The site can use Microsoft Clarity, with a cookie banner. Nothing is sent to Clarity
+unless a visitor accepts. To turn it on:
+
+1. Put the Clarity project ID in `clarity_project_id` in `_config.yml`.
+2. In **Settings**, then **Secrets and variables**, then **Actions**, then
+   **Variables**, add a repository variable called `CLARITY_ENABLED` with the value `true`.
+3. Run the **Deploy to GitHub Pages** workflow.
+
+The cookie and privacy policies change to match. Set the variable to `false` and
+deploy again to turn it off. If the policy changes in a way that needs new consent,
+change the version number in `src/assets/cookie-consent.js` and
+`src/_includes/cookie-banner-head.html`.
+
 ## Versions
 
 Versions follow [Semantic Versioning](https://semver.org/) and come from the commit

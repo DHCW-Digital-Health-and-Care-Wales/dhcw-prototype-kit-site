@@ -3,6 +3,7 @@
     <ul class="nhsw-site-footer__links">
       <li><a class="nhsw-link" href="{{ '/accessibility-statement.html' | relative_url }}">Accessibility statement</a></li>
       <li><a class="nhsw-link" href="{{ '/cookie-policy.html' | relative_url }}">Cookie policy</a></li>
+      {% if site.clarity_enabled and site.clarity_project_id %}<li><button type="button" class="nhsw-cookie-settings-link" data-cookie-settings>Cookie settings</button></li>{% endif %}
       <li><a class="nhsw-link" href="{{ '/privacy-policy.html' | relative_url }}">Privacy policy</a></li>
       <li><a class="nhsw-link" href="{{ site.design_system_url }}/terms-of-use.html">Terms of use</a></li>
       <li><a class="nhsw-link" href="{{ site.design_system_url }}/site-map.html">Site map</a></li>

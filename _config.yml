@@ -7,5 +7,11 @@ destination: _site
 # links work both at github.io/dhcw-prototype-kit-site and on a custom domain.
 baseurl: ""
 
+# Microsoft Clarity analytics, with the cookie banner. Off unless the repository
+# variable CLARITY_ENABLED is true (see the Pages workflow) and there is a
+# project ID here.
+clarity_enabled: false
+clarity_project_id: ztyyae5n2x
+
 # Where links to the design system go, with no slash at the end.
 design_system_url: "https://dhcw-digital-health-and-care-wales.github.io/dhcw-design-system"

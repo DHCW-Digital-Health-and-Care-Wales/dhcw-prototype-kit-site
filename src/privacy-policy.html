@@ -14,7 +14,7 @@ breadcrumbs:
 
 <h2 class="nhsw-h2">Information we may collect</h2>
 <h3 class="nhsw-h3">Cookies</h3>
-<p class="nhsw-body">Cookies are pieces of data created when you visit a website. This website does not set any cookies.</p>
+<p class="nhsw-body">Cookies are pieces of data created when you visit a website. {% if site.clarity_enabled and site.clarity_project_id %}This website only sets analytics cookies, and only if you accept them.{% else %}This website does not set any cookies.{% endif %}</p>
 <p class="nhsw-body"><a class="nhsw-link" href="{{ '/cookie-policy.html' | relative_url }}">Read our cookie policy</a> to find out more about cookies.</p>
 
 <h2 class="nhsw-h2">Personal information</h2>
@@ -22,7 +22,26 @@ breadcrumbs:
 <p class="nhsw-body">When you voluntarily submit identifiable data on this website (this includes submission of feedback forms or questionnaires), the information submitted is used solely to respond to your queries and for its intended purpose.</p>
 
 <h2 class="nhsw-h2">Analytics</h2>
+{% if site.clarity_enabled and site.clarity_project_id %}
+<p class="nhsw-body">We use Microsoft Clarity to understand how people use the DHCW Prototype Kit website.</p>
+<p class="nhsw-body">Microsoft Clarity collects information about how users interact with pages, such as:</p>
+<ul class="nhsw-body">
+  <li>which pages are visited</li>
+  <li>how users navigate through the website</li>
+  <li>which links are selected</li>
+  <li>technical information about devices, browsers and screen sizes</li>
+</ul>
+<p class="nhsw-body">We use this information to:</p>
+<ul class="nhsw-body">
+  <li>understand how people use the website</li>
+  <li>identify usability and accessibility issues</li>
+  <li>improve the content, navigation and design of the website</li>
+</ul>
+<p class="nhsw-body">Microsoft Clarity collects this information in a way that does not directly identify you. We do not use analytics data to find out who individual users are, and we do not collect information for advertising purposes.</p>
+<p class="nhsw-body">For more information about how Microsoft processes data collected through Clarity, see the <a class="nhsw-link" href="https://www.microsoft.com/en-gb/privacy/privacystatement">Microsoft Privacy Statement</a>.</p>
+{% else %}
 <p class="nhsw-body">We do not use analytics on this website.</p>
+{% endif %}
 
 <h2 class="nhsw-h2">Links to external sites</h2>
 <p class="nhsw-body">The Digital Health and Care Wales Prototype Kit website contains links to external sites. It should be noted that this privacy policy can apply only to this site and that we cannot be responsible for the privacy practices of other websites.</p>

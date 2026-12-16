@@ -4,7 +4,8 @@
 // without Ruby. It covers only the Liquid this site uses. The published site is
 // built with Jekyll: use "npm start" or "npm run build" for that.
 //
-// Set BASEURL (for example /dhcw-prototype-kit-site) to serve under a folder.
+// Set BASEURL (for example /dhcw-prototype-kit-site) to serve under a folder, and
+// CLARITY_PROJECT_ID to see the site with the cookie banner.
 
 const fs = require('fs');
 const http = require('http');
@@ -31,7 +32,9 @@ const read = (...parts) => fs.readFileSync(path.join(SRC, ...parts), 'utf8');
 const site = {
   ...yaml.load(fs.readFileSync(path.join(ROOT, '_config.yml'), 'utf8')),
   data: { nav: yaml.load(read('_data/nav.yml')) },
+  clarity_enabled: Boolean(process.env.CLARITY_PROJECT_ID),
 };
+if (process.env.CLARITY_PROJECT_ID) site.clarity_project_id = process.env.CLARITY_PROJECT_ID;
 
 const engine = new Liquid();
 
